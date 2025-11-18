@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Alae ❤</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #ff1a40;
+            border-radius: 50%;
+            opacity: 0;
+            animation: float 8s infinite ease-in-out;
+            box-shadow: 0 0 10px rgba(255, 26, 64, 0.6);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20vh) scale(1);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            padding: 20px;
+        }
+
+        .greeting {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #ff1a40;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .message-box {
+            position: relative;
+            background: rgba(13, 13, 13, 0.8);
+            border: 2px solid rgba(179, 0, 27, 0.3);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            box-shadow: 
+                0 0 60px rgba(255, 0, 50, 0.2),
+                inset 0 0 40px rgba(255, 0, 50, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .message-box::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(45deg, #b3001b, #ff1a40, #b3001b);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.3;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .message {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            line-height: 1.7;
+            color: #fff;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 2px 20px rgba(255, 26, 64, 0.3);
+        }
+
+        .message::after {
+            content: '|';
+            margin-left: 5px;
+            animation: blink 1s infinite;
+            color: #ff1a40;
+        }
+
+        .message.complete::after {
+            display: none;
+        }
+
+        @keyframes blink {
+            0%, 49% {
+                opacity: 1;
+            }
+            50%, 100% {
+                opacity: 0;
+            }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #b3001b, #ff1a40);
+            color: #fff;
+            border: none;
+            padding: 16px 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(255, 26, 64, 0.4);
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(255, 26, 64, 0.6);
+            background: linear-gradient(135deg, #ff1a40, #b3001b);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: #ff1a40;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s ease forwards;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .message {
+                font-size: 1.4rem;
+                min-height: 150px;
+            }
+
+            .greeting {
+                font-size: 0.95rem;
+            }
+
+            .message-box {
+                padding: 40px 25px;
+            }
+
+            .btn {
+                padding: 14px 40px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="heart-icon">❤</div>
+        <div class="greeting">Hello Alae, here's today's message for you</div>
+        
+        <div class="message-box">
+            <div class="message" id="message"></div>
+        </div>
+        
+        <button class="btn" id="newMessageBtn">New Message</button>
+    </div>
+
+    <script>
+        const messages = {
+            morning: [
+                "Sbah el khir 7biba Alae! Wishing you a day full of joy and love.",
+                "Alae, I hope your day is as beautiful as you are.",
+                "Kanfi9 kanfkar fik a zin dyali",
+                "Alae, the world feels brighter knowing you're in it.",
+                "Good morning, my love. shofi f rassk flmraya, hakak dayr nhari bik"
+            ],
+            afternoon: [
+                "Alae, l3chiya hadi a zin dyali you are doing amazing.",
+                "Hope your afternoon is treating you well, Alae. You deserve nothing less.",
+                "Alae, you've been on my mind all day.",
+                "4il bach nfkrk, Alae you're the most beautiful part of my day.",
+                "hbibti my love my heart alae!"
+            ],
+            night: [
+                "Babe, layla sa3iddaaaa!",
+                "Goodnight, Alae. Dream of us.",
+                "kon 4a konti 7daya db a zin dyali",
+                "The night feels warmer knowing you're out there, Alae.",
+                "Alae, rest well tonight. You've made today perfect just by being you."
+            ],
+            anytime: [
+                "Alae la3b lcarta w rabh 7it i know i have a queeenn!",
+                "Everything makes sense when I think about you, Alae.",
+                "Alae, you're the reason I believe in magic.(3inik)",
+                "I could spend forever getting to know every side of you, Alae.",
+                "Alae, you're not just beautiful, you're unforgettable.",
+                "The world is lucky to have you, Alae. And so am I.",
+                "Alae, I never knew I could feel this way until I met you.",
+                "You make ordinary moments feel extraordinary, Alae.",
+                "Alae, your smile could light up the darkest nights.",
+                "I fall for you more every single day, Alae.",
+                "Alae, you're the best kind of distraction.",
+                "You have this way of making everything better, Alae.",
+                "Alae, loving you is the easiest thing I've ever done.",
+                "Every moment with you feels like coming home, Alae.",
+                "Alae, you're the missing piece I didn't know I needed."
+            ]
+        };
+
+
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (8 + Math.random() * 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function getTimeOfDay() {
+            const hour = new Date().getHours();
+            if (hour >= 5 && hour < 12) return 'morning';
+            if (hour >= 12 && hour < 18) return 'afternoon';
+            if (hour >= 18 || hour < 5) return 'night';
+            return 'anytime';
+        }
+
+        function getRandomMessage() {
+            const timeOfDay = getTimeOfDay();
+            const allMessages = [...messages[timeOfDay], ...messages.anytime];
+            return allMessages[Math.floor(Math.random() * allMessages.length)];
+        }
+
+        function typeWriter(text, element, speed = 50) {
+            let i = 0;
+            element.textContent = '';
+            element.classList.remove('complete');
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    element.classList.add('complete');
+                }
+            }
+            type();
+        }
+
+        function displayNewMessage() {
+            const messageElement = document.getElementById('message');
+            messageElement.classList.add('fade-out');
+            
+            setTimeout(() => {
+                messageElement.classList.remove('fade-out');
+                messageElement.classList.add('fade-in');
+                const newMessage = getRandomMessage();
+                typeWriter(newMessage, messageElement);
+                
+                setTimeout(() => {
+                    messageElement.classList.remove('fade-in');
+                }, 800);
+            }, 500);
+        }
+
+        document.getElementById('newMessageBtn').addEventListener('click', displayNewMessage);
+
+        createParticles();
+        displayNewMessage();
+    </script>
+</body>
+</html>
